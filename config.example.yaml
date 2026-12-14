@@ -1,0 +1,175 @@
+# NoteDrop AI 通用配置文件模板
+# 首次运行桌面程序时会自动弹出配置向导生成 config.yaml；
+# 也可以手动复制本文件为 config.yaml 并按需修改。
+
+# 你的身份画像（帮助 AI 更准确理解你的文档场景，可自由改写）
+profile:
+  user_role: "学生 / 科研人员 / 职场自学者"
+
+# 本地归档根目录（支持 ~ 家目录展开，Windows 也可写 D:\NoteDrop）
+target_root: "~/NoteDrop"
+
+# 后台备用静默收集箱（留空则自动跟随 target_root/.inbox，也可自定义独立路径）
+inbox_dir: ""
+
+# 支持自动处理的文件后缀（不碰压缩包、安装包和代码工程）
+allowed_extensions:
+  - ".pdf"
+  - ".doc"
+  - ".docx"
+  - ".ppt"
+  - ".pptx"
+  - ".md"
+  - ".txt"
+  - ".png"
+  - ".jpg"
+  - ".jpeg"
+  - ".webp"
+
+# 自动忽略的临时文件（浏览器未完成下载 / Office 临时锁文件）
+ignore_prefixes:
+  - "~$"
+  - "."
+ignore_suffixes:
+  - ".tmp"
+  - ".crdownload"
+  - ".part"
+  - ".download"
+
+# 文件写入稳定防抖等待时间（秒）
+settle_seconds: 1.5
+
+# 交互确认设置
+ui:
+  confirm_popup: true
+  auto_confirm_seconds: 5 # 单文件 5 秒无操作自动确认；鼠标移入或编辑即暂停
+  require_manual_confirm_for_new_course: true # AI 建议新建一级分类目录时必须手动确认
+  auto_rename: true # 模糊文件名（如新建文档、未命名、微信截图）自动提炼清晰中文标题
+
+# AI 分类引擎配置（支持 3 种模式：ollama / openai_compatible / rules_only）
+ai:
+  enabled: true
+  # 可选值：
+  #   - ollama            : 本地免费离线运行（推荐）
+  #   - openai_compatible : 云端 API（DeepSeek / 阿里百炼 / SiliconFlow / OpenAI，无独显电脑首选）
+  #   - rules_only        : 纯本地关键词规则（0 显存 0 API）
+  provider: "ollama"
+
+  # --- 模式 1：本地 Ollama 参数 ---
+  ollama_url: "http://127.0.0.1:11434"
+  # 硬件推荐：
+  #   8GB+ 独显          -> model: "qwen2.5:7b", vision_model: "qwen2.5vl:3b"
+  #   4~6GB 显存/16G内存 -> model: "qwen2.5:3b", vision_model: "qwen2.5vl:3b"
+  #   纯 CPU 轻薄本      -> model: "qwen2.5:1.5b", vision_model: "" (或改用 openai_compatible)
+  model: "qwen2.5:3b"
+  vision_model: "qwen2.5vl:3b" # 用于图片截图 & 扫描版纯图 PDF 识字；不需要可留空 ""
+  scanned_pdf_min_chars: 80
+  keep_alive: "2m" # 分类完成 2 分钟无新文件自动卸载释放显存/内存，闲时 0 占用
+
+  # --- 模式 2：云端 OpenAI 兼容 API 参数（仅 provider: openai_compatible 时生效） ---
+  api_base_url: "https://api.deepseek.com/v1"
+  api_key_env: "DEEPSEEK_API_KEY" # 推荐把 API Key 放进系统环境变量，不要明文写在这里
+
+  timeout_seconds: 90
+  allow_new_course: true # 遇到未收录的新主题允许 AI 建议新建编号目录（弹窗确认后自动写入配置）
+
+# 飞书云空间联动设置（可选：开启后 Word/MD 自动转飞书在线文档，手机/iPad 无缝阅读）
+feishu:
+  enabled: false # 完成 docs/FEISHU_SETUP.md 扫码授权后改为 true
+  root_folder_name: "NoteDrop资料库"
+  # 自动转成飞书在线文档的格式（手机/iPad 阅读自动适配屏幕、全文可搜）
+  convert_to_docx:
+    - ".docx"
+    - ".doc"
+    - ".md"
+    - ".txt"
+  # 保留原文件上传的格式（方便 PDF 预览/iPad 批注，以及图片原图查看）
+  upload_raw:
+    - ".pdf"
+    - ".ppt"
+    - ".pptx"
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".webp"
+
+# 本地规则兜底阈值（仅在 rules_only 或 AI 不可用时生效）
+confidence_threshold: 3
+
+# 二级子目录通用判定关键词（仅在规则兜底模式生效；AI 模式下会自动理解你配置的任意子目录名称）
+subdir_rules:
+  homework:
+    keywords: ["作业", "实验", "报告", "方案", "汇报", "调研", "论文", "复盘", "assignment", "report", "lab", "proposal"]
+  exam_notes:
+    keywords: ["笔记", "总结", "速查", "手册", "复习", "重点", "提纲", "解析", "纪要", "summary", "notes", "cheatsheet", "review"]
+  slides:
+    keywords: ["课件", "讲义", "资料", "教程", "白皮书", "规范", "手册", "第1章", "第2章", "ppt", "slides", "guide", "docs"]
+  drafts:
+    keywords: ["草稿", "初稿", "旧版", "备份", "临时", "draft", "backup"]
+
+# ==============================================================================
+# 一级主题目录与二级子目录示例模板（自由增删改，AI 会自动适配你的自定义命名）
+# 提示：
+#   - 需要分层隔离：在 subdirs 中填二级目录名（不同类型文档自动分流，避免混放）
+#   - 不需要二级目录：将 subdirs 中各项留空 "" 即可扁平归档
+#   - 弹窗确认新建分类时，程序会自动把新主题追加到本清单中
+# ==============================================================================
+courses:
+  # 示例 1：技术与研发（适合开发者 / 工程师 / 自学者）
+  - folder: "01-技术与编程"
+    description: "编程语言、数据结构与算法、系统架构、AI/大模型、开发文档与技术笔记"
+    subdirs:
+      exam_notes: "01-笔记与总结"
+      slides: "02-文档与资料"
+      homework: "03-实践与报告"
+      drafts: "99-历史草稿"
+      default: "01-笔记与总结"
+    filename_keywords: ["Python", "算法", "架构", "大模型", "LLM", "Git", "Linux", "开发"]
+    content_keywords: ["API", "时间复杂度", "微服务", "Docker", "Transformer", "git commit"]
+
+  # 示例 2：专业课程学习（适合高校学生 / 备考人群）
+  - folder: "02-专业课程"
+    description: "高等数学、线性代数、概率统计、专业课讲义、复习笔记与课程实验报告"
+    subdirs:
+      exam_notes: "01-笔记与总结"
+      slides: "02-课件与讲义"
+      homework: "03-作业与报告"
+      drafts: "99-历史草稿"
+      default: "01-笔记与总结"
+    filename_keywords: ["高数", "线代", "概率论", "微积分", "课程", "讲义", "Calculus"]
+    content_keywords: ["泰勒公式", "特征值", "正态分布", "定积分", "微分方程"]
+
+  # 示例 3：扁平归档模板（不建二级子目录，直接存放在一级目录下）
+  - folder: "03-外语与阅读"
+    description: "英语备考（四六级/雅思/托福）、外刊精读、读书摘录与通用参考文章"
+    subdirs:
+      exam_notes: ""
+      slides: ""
+      homework: ""
+      drafts: ""
+      default: ""
+    filename_keywords: ["英语", "雅思", "托福", "CET", "书单", "读书笔记", "阅读"]
+    content_keywords: ["IELTS", "TOEFL", "写作模板", "词汇", "书评", "摘录"]
+
+  # --- 更多场景参考（按需取消注释即可启用）---
+  # - folder: "04-科研与论文"
+  #   description: "顶会论文、文献综述、实验记录、投稿材料与评审回复"
+  #   subdirs:
+  #     exam_notes: "01-精读笔记"
+  #     slides: "02-参考文献"
+  #     homework: "03-实验与投稿"
+  #     drafts: "99-历史草稿"
+  #     default: "02-参考文献"
+  #   filename_keywords: ["Paper", "综述", "Survey", "论文", "arXiv"]
+  #   content_keywords: ["Abstract", "Methodology", "Experiment", "Conclusion"]
+  #
+  # - folder: "05-职场与项目"
+  #   description: "产品 PRD、周报月报、会议纪要、行业研报与项目方案"
+  #   subdirs:
+  #     exam_notes: "01-纪要与复盘"
+  #     slides: "02-研报与资料"
+  #     homework: "03-方案与汇报"
+  #     drafts: "99-历史草稿"
+  #     default: "01-纪要与复盘"
+  #   filename_keywords: ["PRD", "周报", "纪要", "方案", "研报", "复盘"]
+  #   content_keywords: ["需求背景", "里程碑", "KPI", "OKR", "行动项"]
