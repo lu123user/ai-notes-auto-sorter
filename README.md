@@ -1,7 +1,7 @@
 # NoteDrop AI (`ai-notes-auto-sorter`) — 零散笔记与文件桌面 AI 自动归类工具
 
 <p align="center">
-  <strong>告别桌面杂乱与文件传输助手：面向零散记录党的桌面 AI 自动归类工具（通吃 PDF / Word / 截图，本地归档 + 可选飞书多端直读）</strong>
+  <strong>告别桌面杂乱与文件传输助手：面向零散记录党的桌面 AI 笔记自动分类与归档工具（通吃 PDF / Word / 截图，本地归类 + 可选飞书多端直读）</strong>
 </p>
 
 <p align="center">
