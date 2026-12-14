@@ -1,7 +1,7 @@
-# NoteDrop AI — 桌面 AI 文档投递箱
+# NoteDrop AI (`ai-notes-auto-sorter`) — 零散笔记与文件桌面 AI 自动归类工具
 
 <p align="center">
-  <strong>专为 PDF / Word / 截图党打造的桌面 AI 投递箱 —— 告别文件传输助手，3 秒本地归档 + 自动转飞书在线文档</strong>
+  <strong>告别桌面杂乱与文件传输助手：面向零散记录党的桌面 AI 自动归类工具（通吃 PDF / Word / 截图，本地归档 + 可选飞书多端直读）</strong>
 </p>
 
 <p align="center">
@@ -46,11 +46,11 @@
 
 ---
 
-## 为什么做 NoteDrop AI？
+## 为什么做这个工具？
 
-很多人并不是重度 Markdown 双链玩家，平时散落在桌面和下载目录里的往往是：**各类 PDF/PPT 资料、AI 整理导出的 Word 文档、报告与参考论文、随手保存的截图**。以前全靠 QQ/微信文件传输助手发到手机和平板，急着找一份资料时翻聊天记录要找半天。
+如果你习惯随手记点零散东西、存一堆资料，却懒得每次手动建文件夹和改名字——桌面和下载目录里堆满了 **PDF / PPT 资料、AI 整理导出的 Word 文档、零散笔记和随手截图**，平时靠 QQ/微信文件传输助手发给手机平板，真要找的时候却翻半天。
 
-**NoteDrop AI 不是又一个笔记编辑器，而是一个极轻的桌面 AI 文件收口管道**：
+**NoteDrop AI（`ai-notes-auto-sorter`）不是又一个需要精心维护双链的重型笔记软件，而是一个极轻的桌面 AI 投递收口箱**：把零散文件往桌角一拖，AI 自动读懂正文或图片内容，3 秒完成**大体自动归类 + 清晰重命名 + 去重归档**；开启可选的飞书联动后，Word/MD 还会自动转为飞书在线文档，手机/iPad 随时直读与全文搜索。
 
 | 对比项 | Obsidian 等 Markdown 笔记软件 | **NoteDrop AI** |
 |---|---|---|
@@ -112,10 +112,10 @@ flowchart LR
 如果你正在使用 **Antigravity / Cursor / Claude Code / Windsurf / Codex** 等 AI 编程助手，直接把下面这段指令复制发给它，它会自动完成**克隆、虚拟环境安装、按你电脑配置选模型、自定义存放路径、体检并启动**：
 
 ```text
-请帮我一键部署并配置开源项目 NoteDrop AI（仓库地址：https://github.com/lu123user/notedrop-ai.git）：
+请帮我一键部署并配置开源项目 NoteDrop AI（仓库地址：https://github.com/lu123user/ai-notes-auto-sorter.git）：
 
 1. 先向我确认 3 件事（若我未指定则按默认执行）：
-   - 项目代码存放位置（默认 ~/notedrop-ai）
+   - 项目代码存放位置（默认 ~/ai-notes-auto-sorter）
    - 本地归档资料库存放目录 target_root（例如 D:\NoteDrop 或 ~/NoteDrop）
    - AI 模式选择（请先检测我的显卡/内存给建议：8GB+ 独显用本地 Ollama qwen2.5:7b + qwen2.5vl:3b；中配用 qwen2.5:3b；轻薄本无独显用 DeepSeek/OpenAI 兼容 API 或纯本地规则 rules_only），以及是否需要开启飞书云空间联动。
 
@@ -144,8 +144,8 @@ flowchart LR
 ### 第一步：克隆并一键安装依赖
 
 ```bash
-git clone https://github.com/lu123user/notedrop-ai.git
-cd notedrop-ai
+git clone https://github.com/lu123user/ai-notes-auto-sorter.git
+cd ai-notes-auto-sorter
 ```
 
 - **Windows**：双击运行 `setup_windows.bat`（自动创建 `.venv`、安装 `requirements.txt` 并执行 `--doctor` 自检）。
@@ -221,7 +221,7 @@ python app.py --undo           # 撤销最近一次归档并原路退回原目�
 ## 项目结构
 
 ```text
-notedrop-ai/
+ai-notes-auto-sorter/
 ├── app.py                        # 主程序入口（PyQt6 桌面小组件、托盘、批次调度、CLI 命令）
 ├── ui_qt.py                      # 深色毛玻璃 UI（桌面投递卡片、轻确认、批量总览表、状态面板、首次向导）
 ├── classifier.py                 # 多模态分类引擎（Ollama / OpenAI 兼容 API / 规则兜底 + 防混放归一化）
